@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7e9e8">
+<title>Merry Christmas, Kaye 💌</title>
+<style>
+  :root {
+    --cream: #fffaf4;
+    --rose: #e88da7;
+    --deep-rose: #b94f72;
+    --green: #496b50;
+    --soft-green: #a9bea4;
+    --ink: #654b4b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; overflow-x: hidden;
+    display: grid; place-items: center; padding: 28px 16px;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 12% 15%, #ffffffb8 0 2px, transparent 3px),
+      radial-gradient(circle at 82% 22%, #ffffffc9 0 2px, transparent 3px),
+      linear-gradient(145deg, #e7eee3, #f8e9e8 52%, #f6eee0);
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  body::before, body::after {
+    content: "✦"; position: fixed; color: #fff9e9; opacity: .8;
+    font-size: 22px; animation: twinkle 3s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  body::before { top: 12%; left: 12%; }
+  body::after { right: 13%; bottom: 14%; animation-delay: 1.2s; }
+  .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .snow span {
+    position: absolute; top: -12px; color: white; opacity: .8;
+    animation: fall linear infinite; font-family: sans-serif;
+  }
+  .scene { width: min(100%, 540px); text-align: center; position: relative; z-index: 1; }
+  .eyebrow {
+    font: 600 11px/1.5 Arial, sans-serif; letter-spacing: .28em;
+    text-transform: uppercase; color: #71866e; margin-bottom: 12px;
+  }
+  h1 { font-size: clamp(34px, 8vw, 54px); line-height: 1.05; font-weight: 500; margin: 0 0 8px; color: #a94e6e; }
+  .subtitle { font-style: italic; font-size: 16px; color: #8d7770; margin: 0 0 26px; }
+  .flower-row { display: flex; justify-content: center; align-items: end; gap: 14px; height: 116px; margin: 0 auto -2px; }
+  .tulip { width: 53px; height: 110px; overflow: visible; filter: drop-shadow(0 4px 3px #8e647022); }
+  .tulip:nth-child(2) { transform: translateY(-10px) rotate(-5deg); }
+  .tulip:nth-child(3) { transform: rotate(5deg); }
+  .envelope-wrap { perspective: 1000px; margin: 0 auto; width: min(100%, 390px); }
+  .envelope {
+    position: relative; height: 238px; border-radius: 8px;
+    background: #f5d9df; box-shadow: 0 18px 40px #8c59602b;
+    cursor: default; isolation: isolate;
+  }
+  .envelope::before {
+    content: ""; position: absolute; inset: 0; z-index: 2;
+    background: linear-gradient(145deg, transparent 49.5%, #e9bfc9 50%) left/50% 100% no-repeat,
+                linear-gradient(215deg, transparent 49.5%, #efcbd2 50%) right/50% 100% no-repeat;
+    border-radius: 8px; pointer-events: none;
+  }
+  .envelope::after {
+    content: ""; position: absolute; inset: 0; z-index: 3;
+    background: linear-gradient(32deg, transparent 49.5%, #f8e4e6 50%) left/50% 100% no-repeat,
+                linear-gradient(-32deg, transparent 49.5%, #f3d5dc 50%) right/50% 100% no-repeat;
+    clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    pointer-events: none;
+  }
+  .flap {
+    position: absolute; inset: 0 0 auto; height: 58%; z-index: 4;
+    background: #edcbd3; clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top; transition: transform .8s ease, z-index .2s .35s;
+    border-radius: 8px 8px 0 0;
+  }
+  .seal {
+    position: absolute; z-index: 5; top: 43%; left: 50%; transform: translate(-50%,-50%);
+    width: 43px; height: 43px; border-radius: 50%; display: grid; place-items: center;
+    background: #bd627e; color: #fff8f4; font-size: 21px;
+    box-shadow: 0 3px 8px #8c455533; transition: opacity .35s;
+  }
+  .letter {
+    position: absolute; z-index: 1; left: 7%; right: 7%; top: 8%; height: 84%;
+    padding: 22px 18px; background: #fffdf8; border-radius: 5px;
+    box-shadow: 0 2px 8px #80605b18; opacity: 0; transform: translateY(35px);
+    transition: transform .9s .35s, opacity .5s .3s;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .letter .tiny { font: 10px Arial,sans-serif; letter-spacing: .22em; color: #8b9b7f; text-transform: uppercase; }
+  .letter h2 { color: #b45473; font-size: 24px; font-weight: 500; margin: 10px 0; }
+  .letter p { font-size: 16px; line-height: 1.65; margin: 0; }
+  .opened .flap { transform: rotateX(180deg); z-index: 0; }
+  .opened::before, .opened::after { opacity: 0; transition: opacity .25s .35s; }
+  .opened .seal { opacity: 0; }
+  .opened .letter { opacity: 1; transform: translateY(-18px); }
+  .opened .envelope { background: #efcbd3; }
+  .open-btn {
+    margin-top: 28px; border: 0; border-radius: 999px; padding: 14px 28px;
+    color: white; background: #b85c78; font: 600 13px Arial,sans-serif;
+    letter-spacing: .08em; box-shadow: 0 7px 18px #a94e6e33;
+    cursor: pointer; transition: transform .2s, background .2s;
+  }
+  .open-btn:hover { transform: translateY(-2px); background: #a94e6e; }
+  .open-btn:focus-visible { outline: 3px solid #6b8a6d; outline-offset: 4px; }
+  .hint { margin-top: 13px; font: 11px Arial,sans-serif; letter-spacing: .08em; color: #8a8178; }
+  .music {
+    width: min(100%, 390px); margin: 20px auto 0; padding: 15px;
+    border: 1px solid #e8c7ce; border-radius: 12px; background: #fffaf4cc;
+    box-shadow: 0 8px 22px #8c596018;
+  }
+  .music-label { font: 700 10px Arial,sans-serif; letter-spacing: .2em; color: #71866e; }
+  .music-title { margin: 7px 0 10px; color: #a94e6e; font-size: 14px; }
+  .music iframe { width: 100%; max-width: 320px; aspect-ratio: 16/9; border: 0; border-radius: 8px; }
+  .music-link { display: inline-block; margin-top: 8px; color: #a94e6e; font: 12px Arial,sans-serif; }
+  .footer { margin-top: 30px; color: #73846e; font-size: 13px; letter-spacing: .05em; }
+  .opened + .open-btn { display: none; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+  @keyframes twinkle { from { transform: scale(.8); opacity: .35; } to { transform: scale(1.2); opacity: .9; } }
+  @media (max-width: 430px) {
+    .envelope { height: 265px; }
+    .letter { padding: 18px 14px; }
+    .letter p { font-size: 15px; }
+    .flower-row { height: 100px; }
+    .tulip { transform: scale(.9); }
+    .tulip:nth-child(2) { transform: translateY(-8px) rotate(-5deg) scale(.9); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true" id="snow"></div>
+<main class="scene">
+  <div class="eyebrow">A little Christmas surprise</div>
+  <h1>Merry Christmas<br>Kaye <span aria-hidden="true">🎄</span></h1>
+  <p class="subtitle">A little letter, wrapped with love.</p>
+
+  <div class="flower-row" aria-label="Pink tulips">
+    <svg class="tulip" viewBox="0 0 60 120" role="img" aria-label="Pink tulip">
+      <path d="M30 48 C29 69 31 91 30 115" stroke="#668568" stroke-width="3" fill="none"/>
+      <path d="M30 83 C13 69 9 82 28 96" fill="#8eaa88"/>
+      <path d="M31 97 C47 78 54 88 33 108" fill="#a6bd9c"/>
+      <path d="M30 51 C12 43 13 24 19 14 C24 26 28 24 30 7 C34 25 39 23 43 13 C50 32 44 47 30 51Z" fill="#e98eaa"/>
+      <path d="M30 49 C24 37 27 22 30 7 C33 26 38 39 30 49Z" fill="#f4aec0"/>
+      <path d="M18 19 C22 34 23 40 30 48" stroke="#f8c4d0" stroke-width="1.5" fill="none"/>
+    </svg>
+    <svg class="tulip" viewBox="0 0 60 120" role="img" aria-label="Pink tulip">
+      <path d="M30 48 C29 69 31 91 30 115" stroke="#668568" stroke-width="3" fill="none"/>
+      <path d="M30 83 C13 69 9 82 28 96" fill="#8eaa88"/>
+      <path d="M31 97 C47 78 54 88 33 108" fill="#a6bd9c"/>
+      <path d="M30 51 C12 43 13 24 19 14 C24 26 28 24 30 7 C34 25 39 23 43 13 C50 32 44 47 30 51Z" fill="#d97898"/>
+      <path d="M30 49 C24 37 27 22 30 7 C33 26 38 39 30 49Z" fill="#f3a9bd"/>
+      <path d="M18 19 C22 34 23 40 30 48" stroke="#f8c4d0" stroke-width="1.5" fill="none"/>
+    </svg>
+    <svg class="tulip" viewBox="0 0 60 120" role="img" aria-label="Pink tulip">
+      <path d="M30 48 C29 69 31 91 30 115" stroke="#668568" stroke-width="3" fill="none"/>
+      <path d="M30 83 C13 69 9 82 28 96" fill="#8eaa88"/>
+      <path d="M31 97 C47 78 54 88 33 108" fill="#a6bd9c"/>
+      <path d="M30 51 C12 43 13 24 19 14 C24 26 28 24 30 7 C34 25 39 23 43 13 C50 32 44 47 30 51Z" fill="#e98eaa"/>
+      <path d="M30 49 C24 37 27 22 30 7 C33 26 38 39 30 49Z" fill="#f4aec0"/>
+      <path d="M18 19 C22 34 23 40 30 48" stroke="#f8c4d0" stroke-width="1.5" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope">
+      <div class="letter" id="letter">
+        <div class="tiny">With warm Christmas wishes</div>
+        <h2>Dear Kaye,</h2>
+        <p>Hello Kaye wishing you and Bella a Blessed Merry Christmas 🎄 Kahit walang regalo nandyan Naman po kayo hehe. Enjoy this day of Christmas po wishing you both all the besttt!!! 🩷</p>
+      </div>
+      <div class="flap"></div>
+      <div class="seal" aria-hidden="true">♥</div>
+    </div>
+  </div>
+
+  <button class="open-btn" id="openBtn" type="button" aria-controls="letter" aria-expanded="false">OPEN LETTER 💌</button>
+  <div class="hint" id="hint">Tap to open your Christmas letter</div>
+  <div class="music" id="music" hidden>
+    <div class="music-label">♫ NOW PLAYING</div>
+    <div class="music-title">All I Want for Christmas Is You — Mariah Carey</div>
+    <div id="musicPlayer"></div>
+    <a class="music-link" href="https://www.youtube.com/watch?v=yXQViqx6GMY" target="_blank" rel="noopener">Open song on YouTube ↗</a>
+  </div>
+  <div class="footer">Made with warmth & a little Christmas magic ✨</div>
+</main>
+<script>
+  const snow = document.getElementById('snow');
+  for (let i = 0; i < 24; i++) {
+    const flake = document.createElement('span');
+    flake.textContent = i % 3 === 0 ? '✧' : '❄';
+    flake.style.left = (Math.random() * 100) + '%';
+    flake.style.animationDuration = (7 + Math.random() * 10) + 's';
+    flake.style.animationDelay = (-Math.random() * 15) + 's';
+    flake.style.fontSize = (8 + Math.random() * 10) + 'px';
+    snow.appendChild(flake);
+  }
+  const btn = document.getElementById('openBtn');
+  const envelope = document.getElementById('envelope');
+  btn.addEventListener('click', () => {
+    envelope.classList.add('opened');
+    btn.setAttribute('aria-expanded', 'true');
+    btn.hidden = true;
+    document.getElementById('hint').textContent = 'A little Christmas wish, just for you 🩷';
+    const music = document.getElementById('music');
+    music.hidden = false;
+    const player = document.getElementById('musicPlayer');
+    if (!player.querySelector('iframe')) {
+      const frame = document.createElement('iframe');
+      frame.title = 'Mariah Carey — All I Want for Christmas Is You';
+      frame.src = 'https://www.youtube-nocookie.com/embed/yXQViqx6GMY?autoplay=1&playsinline=1&rel=0';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+      frame.allowFullscreen = true;
+      player.appendChild(frame);
+    }
+  });
+</script>
+</body>
+</html>
